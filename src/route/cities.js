@@ -1,12 +1,14 @@
-const express = require('express');
-const router = express.Router();
+import express from 'express';
+const citiesRouter = express.Router();
 
-const { getCities, getCity, postCity, putCity, deleteCity } = require('../controller/cities');
+import { getCities, getCity, postCity, putCity, deleteCity } from '../controller/cities.js';
 
-router.get('/cities', getCities);
-router.get('/cities/:id',getCity);
-router.post('/cities', postCity);
-router.put('/cities/:id', putCity);
-router.delete('/cities/:id', deleteCity);
+citiesRouter.get('/cities', getCities);
+citiesRouter.get('/cities/:id',getCity);
+citiesRouter.post('/cities', postCity);
+citiesRouter.put('/cities/:id', putCity);
+citiesRouter.delete('/cities/:id', deleteCity);
 
-module.exports = router;
+export {
+    citiesRouter
+}

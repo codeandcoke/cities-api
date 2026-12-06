@@ -1,4 +1,4 @@
-const db = require('../configuration/database.js').db;
+import { db } from '../configuration/database.js';
 
 const findAllCities = (async () => {
     return await db('cities').select('*');
@@ -46,7 +46,7 @@ const cityExistsByName = (async(name) => {
 
 
 
-module.exports = {
+export {
     findAllCities,
     findCity,
     addCity,

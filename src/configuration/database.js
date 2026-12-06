@@ -1,4 +1,4 @@
-const knex = require('knex');
+import knex from 'knex';
 
 const { config } = require('./configuration');
 
@@ -14,4 +14,6 @@ const db = knex({
     useNullAsDefault: true
 });
 
-exports.db = db;
+export {
+    db
+}
