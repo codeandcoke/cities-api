@@ -12,14 +12,12 @@
         {
           "listen": "test",
           "script": {
-            "exec": [
-              "pm.test(\"Status code is 201\", function () {\r",
-              "  pm.response.to.have.status(201);\r",
-              "});"
-            ],
             "type": "text/javascript",
-            "packages": {},
-            "requests": {}
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "  pm.response.to.have.status(201);",
+              "});"
+            ]
           }
         }
       ],
@@ -28,7 +26,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\n    \"name\": \"Zaragohghza\",\n    \"altitude\": 1000,\n    \"population\": 1000,\n    \"capital\": true\n}",
+          "raw": "{\n    \"name\": \"asdasd\",\n    \"altitude\": 1000,\n    \"population\": 1000,\n    \"capital\": true\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -132,20 +130,18 @@
         {
           "listen": "test",
           "script": {
-            "exec": [
-              "pm.test(\"Status code is 200\", function () {\r",
-              "  pm.response.to.have.status(200);\r",
-              "});\r",
-              "\r",
-              "pm.test('Response structure is ok', () => {\r",
-              "  pm.expect(pm.response.json()).to.have.property('id');\r",
-              "  pm.expect(pm.response.json()).to.have.property('name');\r",
-              "  pm.expect(pm.response.json()).to.have.property('population');\r",
-              "});"
-            ],
             "type": "text/javascript",
-            "packages": {},
-            "requests": {}
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response structure is ok', () => {",
+              "  pm.expect(pm.response.json()).to.have.property('id');",
+              "  pm.expect(pm.response.json()).to.have.property('name');",
+              "  pm.expect(pm.response.json()).to.have.property('population');",
+              "});"
+            ]
           }
         }
       ],
@@ -153,7 +149,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/cities/2",
+          "raw": "http://localhost:8080/cities/1",
           "protocol": "http",
           "host": [
             "localhost"
@@ -161,7 +157,7 @@
           "port": "8080",
           "path": [
             "cities",
-            "2"
+            "1"
           ]
         }
       },
@@ -252,14 +248,12 @@
         {
           "listen": "test",
           "script": {
-            "exec": [
-              "pm.test(\"Status code is 204\", function () {\r",
-              "  pm.response.to.have.status(204);\r",
-              "});"
-            ],
             "type": "text/javascript",
-            "packages": {},
-            "requests": {}
+            "exec": [
+              "pm.test(\"Status code is 204\", function () {",
+              "  pm.response.to.have.status(204);",
+              "});"
+            ]
           }
         }
       ],
@@ -267,7 +261,7 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "http://localhost:8080/cities/12",
+          "raw": "http://localhost:8080/cities/2",
           "protocol": "http",
           "host": [
             "localhost"
@@ -275,7 +269,7 @@
           "port": "8080",
           "path": [
             "cities",
-            "12"
+            "2"
           ]
         }
       },

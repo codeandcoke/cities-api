@@ -1,5 +1,6 @@
 {
     "name": "cities-backend",
+    "type": "module",
     "scripts": {
         "start": "node src/app.js --config config.local.yaml",
         "start-itest": "node src/app.js --config config.sample.yaml",
@@ -7,6 +8,7 @@
     },
     "dependencies": {
         "express": "^5.1.0",
+        "cors": "^2.8.6",
         "knex": "^3.1.0",
         "mysql": "^2.18.1",
         "js-yaml": "4.1.1",

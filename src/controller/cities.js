@@ -1,10 +1,10 @@
-const { findAllCities, cityExistsById, cityExistsByName, modifyCity, addCity, removeCity, findCity } = require('../service/cities');
+import { findAllCities, cityExistsById, cityExistsByName, modifyCity, addCity, removeCity, findCity } from '../service/cities.js';
 
 const getCities = (async (req, res) => {
     // TODO Añadir soporte para filtros
     const cities = await findAllCities();
 
-    res.status(200).json(cities);
+    return res.status(200).json(cities);
 });
 
 const getCity = (async (req, res) => {
@@ -20,7 +20,7 @@ const getCity = (async (req, res) => {
 
     const city = await findCity(id);
 
-    res.status(200).json(city);
+    return res.status(200).json(city);
 });
 
 const postCity = (async (req, res) => {
@@ -41,7 +41,7 @@ const postCity = (async (req, res) => {
     
     const newCity = await addCity(name, altitude, population, capital);
     // TODO Devolver todos los datos de la ciudad como respuesta
-    res.status(201).json(newCity);
+    return res.status(201).json(newCity);
 });
 
 const putCity = (async (req, res) => {
@@ -63,7 +63,7 @@ const putCity = (async (req, res) => {
 
     await modifyCity(id, name, altitude, population, capital);
 
-    res.status(204).end();
+    return res.status(204).end();
 });
 
 const deleteCity = (async (req, res) => {
@@ -78,10 +78,10 @@ const deleteCity = (async (req, res) => {
     }
     await removeCity(id);
     
-    res.status(204).end();
+    return res.status(204).end();
 });
 
-module.exports = {
+export {
     getCities,
     getCity,
     postCity,
