@@ -11,4 +11,4 @@ citiesRouter.delete('/cities/:id', deleteCity);
 
 export {
     citiesRouter
-}
+};

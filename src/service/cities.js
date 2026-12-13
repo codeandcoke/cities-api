@@ -54,4 +54,4 @@ export {
     removeCity,
     cityExistsById,
     cityExistsByName
-}
+};

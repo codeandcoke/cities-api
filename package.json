@@ -2,6 +2,8 @@
     "name": "cities-api",
     "type": "module",
     "scripts": {
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
         "start": "node src/app.js --config config.local.yaml",
         "start-itest": "node src/app.js --config config.sample.yaml",
         "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js src/test/unit"
@@ -15,7 +17,13 @@
         "yargs": "17.0.0"
     },
     "devDependencies": {
-       "chai": "4.4.1",
-       "jest": "30.2.0"
+        "chai": "4.4.1",
+        "jest": "30.2.0",
+        "eslint": "6.4.0",
+        "eslint-config-standard": "14.1.1",
+        "eslint-plugin-import": "2.22.1",
+        "eslint-plugin-node": "11.1.0",
+        "eslint-plugin-promise": "4.3.1",
+        "eslint-plugin-standard": "4.1.0"
     }
 }
