@@ -26,6 +26,12 @@ jobs:
     - run: npm install
     - run: npm test
     - run: docker compose -f docker-compose.dev.yaml up -d
+      env:
+        MARIADB_USER: vars.MARIADB_USER
+        MARIADB_PASSWORD: vars.MARIADB_PASSWORD
+        MARIADB_DATABASE: vars.MARIADB_DATABASE
+        MARIADB_PORT: vars.MARIADB_PORT
+        MARIADB_ROOT_PASSWORD: vars.MARIADB_ROOT_PASSWORD
     - run: sleep 5
     - run: npm run start-itest &
     - run: npm install -g newman
