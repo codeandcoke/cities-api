@@ -1,0 +1,452 @@
+{
+  "info": {
+    "_postman_id": "a1e9db17-2df2-430f-bdd1-e7619c636533",
+    "name": "cities-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "3720353"
+  },
+  "item": [
+    {
+      "name": "cities OK",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {\r",
+              "  pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test('Response structure is ok', () => {\r",
+              "  pm.expect(pm.response.json()).to.have.property('id');\r",
+              "  pm.expect(pm.response.json()).to.have.property('name');\r",
+              "  pm.expect(pm.response.json()).to.have.property('population');\r",
+              "  pm.expect(pm.response.json()).to.have.property('capital');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"New York\",\n    \"altitude\": 1000,\n    \"population\": 1000,\n    \"capital\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/cities",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "cities"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cities 400",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "  pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test('Response structure is ok', () => {\r",
+              "  pm.expect(pm.response.json()).to.have.property('code');\r",
+              "  pm.expect(pm.response.json()).to.have.property('title');\r",
+              "  pm.expect(pm.response.json()).to.have.property('message');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"altitude\": 1000,\n    \"population\": 1000,\n    \"capital\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/cities",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "cities"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cities 409",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 409\", function () {\r",
+              "  pm.response.to.have.status(409);\r",
+              "});\r",
+              "\r",
+              "pm.test('Response structure is ok', () => {\r",
+              "  pm.expect(pm.response.json()).to.have.property('code');\r",
+              "  pm.expect(pm.response.json()).to.have.property('title');\r",
+              "  pm.expect(pm.response.json()).to.have.property('message');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Zaragoza\",\n    \"altitude\": 1000,\n    \"population\": 1000,\n    \"capital\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/cities",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "cities"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cities OK",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "  pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/cities",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "cities"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cities/:city OK",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "  pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test('Response structure is ok', () => {\r",
+              "  pm.expect(pm.response.json()).to.have.property('id');\r",
+              "  pm.expect(pm.response.json()).to.have.property('name');\r",
+              "  pm.expect(pm.response.json()).to.have.property('population');\r",
+              "  pm.expect(pm.response.json()).to.have.property('capital');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/cities/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "cities",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cities/:city 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {\r",
+              "  pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "pm.test('Response structure is ok', () => {\r",
+              "  pm.expect(pm.response.json()).to.have.property('code');\r",
+              "  pm.expect(pm.response.json()).to.have.property('title');\r",
+              "  pm.expect(pm.response.json()).to.have.property('message');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/cities/10",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "cities",
+            "10"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cities/:city OK",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "  pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test('Response structure is ok', () => {\r",
+              "  pm.expect(pm.response.json()).to.have.property('id');\r",
+              "  pm.expect(pm.response.json()).to.have.property('name');\r",
+              "  pm.expect(pm.response.json()).to.have.property('population');\r",
+              "  pm.expect(pm.response.json()).to.have.property('capital');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Zaragoza\",\n    \"altitude\": 800,\n    \"population\": 102200,\n    \"capital\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/cities/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "cities",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cities/:city 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {\r",
+              "  pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "pm.test('Response structure is ok', () => {\r",
+              "  pm.expect(pm.response.json()).to.have.property('code');\r",
+              "  pm.expect(pm.response.json()).to.have.property('title');\r",
+              "  pm.expect(pm.response.json()).to.have.property('message');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"altitude\": 800,\n    \"population\": 102200,\n    \"capital\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/cities/55",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "cities",
+            "55"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cities/:city OK",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 204\", function () {\r",
+              "  pm.response.to.have.status(204);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/cities/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "cities",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cities/:city 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {\r",
+              "  pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "pm.test('Response structure is ok', () => {\r",
+              "  pm.expect(pm.response.json()).to.have.property('code');\r",
+              "  pm.expect(pm.response.json()).to.have.property('title');\r",
+              "  pm.expect(pm.response.json()).to.have.property('message');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/cities/12",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "cities",
+            "12"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

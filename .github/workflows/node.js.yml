@@ -29,5 +29,5 @@ jobs:
     - run: sleep 3
     - run: npm run start-itest &
     - run: npm install -g newman
-    - run: newman run cities.postman_collection.json
+    - run: newman run cities-api.postman_collection.json
   

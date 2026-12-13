@@ -25,6 +25,13 @@ const getCity = (async (req, res) => {
 
 const postCity = (async (req, res) => {
     const name = req.body.name;
+    if (name === '' || name === undefined) {
+        return res.status(400).json({
+            code: 400,
+            title: 'bad-request',
+            message: 'name is mandatory'
+        });
+    }
 
     if (await cityExistsByName(name)) {
         return res.status(409).json({
@@ -40,8 +47,14 @@ const postCity = (async (req, res) => {
     const capital = req.body.capital;
     
     const newCity = await addCity(name, altitude, population, capital);
-    // TODO Devolver todos los datos de la ciudad como respuesta
-    return res.status(201).json(newCity);
+
+    res.status(201).json({
+        id: newCity[0],
+        name: name,
+        altitude: altitude,
+        population: population,
+        capital: capital
+    });
 });
 
 const putCity = (async (req, res) => {
@@ -63,7 +76,13 @@ const putCity = (async (req, res) => {
 
     await modifyCity(id, name, altitude, population, capital);
 
-    return res.status(204).end();
+    res.status(200).json({
+        id: id,
+        name: name,
+        altitude: altitude,
+        population: population,
+        capital: capital
+    });
 });
 
 const deleteCity = (async (req, res) => {
