@@ -19,4 +19,4 @@ export {
     getDaysFromNow,
     getYearsFromNow,
     getDays
-}
+};
