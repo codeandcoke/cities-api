@@ -1,6 +1,6 @@
 import knex from 'knex';
 
-const { config } = require('./configuration');
+import { config } from './configuration.js';
 
 const db = knex({
     client: 'mysql',

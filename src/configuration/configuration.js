@@ -1,7 +1,7 @@
-const yaml = require('js-yaml');
-const fs = require('fs');
-const yargs = require('yargs/yargs');
-const { hideBin } = require('yargs/helpers');
+import yaml from 'js-yaml';
+import fs from 'fs';
+import yargs from 'yargs';
+import { hideBin } from 'yargs/helpers';
  
 // Lee el fichero de configuración
 let configFile = 'config.prod.yaml';
@@ -11,6 +11,6 @@ if (argv.config != undefined) {
 }
 const config = yaml.load(fs.readFileSync(configFile, 'utf-8'));
  
-module.exports = {
+export {
     config
 };
