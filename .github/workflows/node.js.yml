@@ -8,12 +8,9 @@ on:
     branches: [ "main" ]
 
 jobs:
-  cities-ci:
-    environment: github-actions
-
   build:
-
     runs-on: ubuntu-22.04
+    environment: github-actions
 
     strategy:
       matrix:
