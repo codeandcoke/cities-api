@@ -1,5 +1,6 @@
-const expect = require('chai').expect;
-const { getDaysFromNow, getDays} = require('../../utils/dateUtils');
+import { expect } from 'chai';
+import { getDaysFromNow, getDays} from '../../utils/dateUtils.js';
+import { describe, it, jest, beforeAll, afterAll } from '@jest/globals';
 
 beforeAll(() => {
     jest.useFakeTimers();

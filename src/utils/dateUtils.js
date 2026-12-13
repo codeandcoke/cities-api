@@ -15,7 +15,7 @@ function getYearsFromNow(date) {
     return Math.ceil(getDays(date, now) / 365);
 }
 
-module.exports = {
+export {
     getDaysFromNow,
     getYearsFromNow,
     getDays
